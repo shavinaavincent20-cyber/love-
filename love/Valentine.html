@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins, sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff758f,#ff8fa3);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:80px 20px;
+}
+
+/* ===== BUTTON ===== */
+button{
+    padding:10px 22px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:6px;
+}
+
+/* ===== LOCK SCREEN ===== */
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:#ff4d6d;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* ===== GALLERY ===== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:18px;
+}
+
+/* ===== SLIDESHOW ===== */
+#slideshow img{
+    width:80%;
+    max-width:400px;
+    border-radius:20px;
+}
+
+/* ===== VIDEO ===== */
+video{
+    width:80%;
+    max-width:600px;
+    border-radius:20px;
+}
+
+/* ===== LETTER PAGE ===== */
+#letterPage{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff758f,#ff8fa3,#ffc2d1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transform:translateX(100%);
+    transition:0.6s;
+    z-index:9999;
+}
+
+#letterPage.show{
+    transform:translateX(0);
+}
+
+.letterCard{
+    background:white;
+    color:#ff4d6d;
+    padding:40px;
+    width:90%;
+    max-width:500px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,0,0,0.25);
+}
+
+#letterText{
+    margin-top:15px;
+    line-height:1.7;
+    min-height:150px;
+}
+
+/* ===== FIREWORK CANVAS ===== */
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PASSWORD LOCK ===== -->
+<div id="lockScreen">
+    <h2>Enter Love Password ❤️</h2>
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="unlock()">Open</button>
+    <p style="font-size:12px;">password: love</p>
+</div>
+
+<canvas id="fire"></canvas>
+
+<!-- ===== HERO ===== -->
+<section>
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p id="typing"></p>
+    <h2 id="countdown"></h2>
+    <button onclick="music()">Play Music 🎵</button>
+    <button onclick="openLetterPage()">Surprise 💌</button>
+</section>
+
+<!-- ===== SLIDESHOW ===== -->
+<section id="slideshow">
+    <h2>Our Moments 💞</h2>
+    <img id="slide" src="photo1.jpg">
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section>
+    <h2>Gallery 📸</h2>
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+</section>
+
+<!-- ===== VIDEO ===== -->
+<section>
+    <h2>Special Video 🎥</h2>
+    <video controls>
+        <source src="video.mp4">
+    </video>
+</section>
+
+<!-- ===== MUSIC ===== -->
+<audio id="bg" loop>
+    <source src="music.mp3">
+</audio>
+
+<!-- ===== LOVE LETTER PAGE ===== -->
+<div id="letterPage">
+    <div class="letterCard">
+        <h2>💌 My Sweet Love Letter</h2>
+        <p id="letterText"></p>
+        <button onclick="closeLetter()">Back ❤️</button>
+    </div>
+</div>
+
+<script>
+/* ===== PASSWORD ===== */
+function unlock(){
+    if(document.getElementById("pass").value==="love"){
+        document.getElementById("lockScreen").style.display="none";
+        fireworks();
+    } else alert("Wrong password!");
+}
+
+/* ===== FLOATING HEARTS ===== */
+function createHeart(){
+    const h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* ===== TYPING HERO TEXT ===== */
+let txt="Every moment with you feels magical. I love you forever 💕";
+let i=0;
+function type(){
+    if(i<txt.length){
+        document.getElementById("typing").innerHTML+=txt[i++];
+        setTimeout(type,40);
+    }
+}
+type();
+
+/* ===== MUSIC ===== */
+function music(){
+    document.getElementById("bg").play();
+}
+
+/* ===== SLIDESHOW ===== */
+let imgs=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let s=0;
+setInterval(()=>{
+    s=(s+1)%imgs.length;
+    document.getElementById("slide").src=imgs[s];
+},2500);
+
+/* ===== COUNTDOWN ===== */
+const count=document.getElementById("countdown");
+setInterval(()=>{
+    let d=new Date();
+    let target=new Date(d.getFullYear(),1,14);
+    if(d>target) target=new Date(d.getFullYear()+1,1,14);
+    let diff=target-d;
+    let days=Math.floor(diff/86400000);
+    count.innerHTML=days+" days until our next Valentine ❤️";
+},1000);
+
+/* ===== LOVE LETTER PAGE ===== */
+const letterMsg =
+"Hey my love ❤️\n\n" +
+"Every day with you feels like a dream.\n" +
+"You are my happiness, my peace, my forever.\n\n" +
+"If I could choose again,\n" +
+"I would still choose YOU — every single time.\n\n" +
+"I love you endlessly 💕";
+
+function openLetterPage(){
+    const page=document.getElementById("letterPage");
+    const text=document.getElementById("letterText");
+
+    page.classList.add("show");
+    text.innerHTML="";
+
+    let i=0;
+    function type(){
+        if(i<letterMsg.length){
+            text.innerHTML += letterMsg[i]=="\n" ? "<br>" : letterMsg[i];
+            i++;
+            setTimeout(type,25);
+        }
+    }
+    type();
+}
+
+function closeLetter(){
+    document.getElementById("letterPage").classList.remove("show");
+}
+
+/* ===== FIREWORKS ===== */
+function fireworks(){
+    const c=document.getElementById("fire");
+    const ctx=c.getContext("2d");
+    c.width=innerWidth;
+    c.height=innerHeight;
+
+    setInterval(()=>{
+        let x=Math.random()*c.width;
+        let y=Math.random()*c.height/2;
+        for(let i=0;i<20;i++){
+            ctx.beginPath();
+            ctx.arc(x+Math.random()*50,y+Math.random()*50,2,0,6);
+            ctx.fillStyle="white";
+            ctx.fill();
+        }
+    },400);
+}
+</script>
+
+</body>
+</html>
